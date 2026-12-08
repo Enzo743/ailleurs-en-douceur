@@ -1,6 +1,6 @@
 import { verifySession } from '@/lib/auth';
 
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import styles from './page.module.scss';
 import { getPackageLabel, PACKAGE_TYPE_OPTIONS } from '@/lib/constants';

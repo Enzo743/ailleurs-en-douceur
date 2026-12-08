@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import Image from 'next/image';
 import { updateText } from '@/app/actions/content';
-import type { SiteContent } from '@prisma/client';
+import type { SiteContent } from '@/generated/prisma/client';
 import styles from './content-row.module.scss';
 import FileManager from './FileManager';
 

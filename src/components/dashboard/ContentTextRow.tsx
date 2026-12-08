@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { updateText } from '@/app/actions/content';
-import type { SiteContent } from '@prisma/client';
+import type { SiteContent } from '@/generated/prisma/client';
 import styles from './content-row.module.scss';
 
 type Props = { item: SiteContent };

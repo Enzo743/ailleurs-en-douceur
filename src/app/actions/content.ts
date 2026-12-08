@@ -2,7 +2,7 @@
 
 import { prisma } from '@/lib/prisma';
 import { revalidateContentPaths } from '@/lib/cache';
-import type { SiteContent } from '@prisma/client';
+import type { SiteContent } from '@/generated/prisma/client';
 
 export async function getAllContent(): Promise<SiteContent[]> {
     return prisma.siteContent.findMany({ orderBy: { key: 'asc' } });

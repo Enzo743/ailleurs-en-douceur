@@ -6,7 +6,7 @@ import { slugify } from '@/lib/slugify';
 import { revalidateArticlePaths } from '@/lib/cache';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
-import type { Article, Tag } from '@prisma/client';
+import type { Article, Tag } from '@/generated/prisma/client';
 
 export type ArticleWithTags = Article & { tags: Tag[] };
 

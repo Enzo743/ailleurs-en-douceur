@@ -6,7 +6,7 @@ import html2canvas from 'html2canvas';
 
 import { formatFieldValue } from '@/lib/field-utils';
 import type { FormValues } from '@/lib/field-utils';
-import type { CustomForm, FormField as PrismaFormField, FormResponse, FormSection as PrismaFormSection } from '@prisma/client';
+import type { CustomForm, FormField as PrismaFormField, FormResponse, FormSection as PrismaFormSection } from '@/generated/prisma/client';
 import pdfStyles from './DownloadPdfButton.module.scss';
 
 interface DownloadFilledFormPdfButtonProps {

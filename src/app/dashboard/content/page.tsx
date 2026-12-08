@@ -1,7 +1,7 @@
 import { verifySession } from '@/lib/auth';
 import { getAllContent } from '@/app/actions/content';
 import { DashboardHeader, SectionCard } from '@/components/dashboard';
-import type { SiteContent } from '@prisma/client';
+import type { SiteContent } from '@/generated/prisma/client';
 
 
 // Clés de contenu à exclure de l'interface de modification

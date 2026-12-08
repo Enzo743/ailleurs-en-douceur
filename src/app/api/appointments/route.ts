@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AppointmentStatus, Prisma } from '@prisma/client';
+import { AppointmentStatus, Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { serverError, devErrorDetail } from '@/lib/api';
 import { createMeetEvent, createCalendarEvent, cancelCalendarEvent } from '@/lib/google';
