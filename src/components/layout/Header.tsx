@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "./header.module.scss";
 import Image from "next/image";
 import MobileMenu from "./MobileMenu";
+import { getNavItems } from "./navItems";
 import type { SiteContentMap } from "@/lib/content";
 import { useState } from "react";
 
@@ -17,13 +18,7 @@ export default function Header({ currentPage = "", transparent = false, siteCont
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const c = siteContent;
 
-  const navItems = [
-    { label: "Accueil", href: "/" },
-    { label: "A propos", href: "/about" },
-    { label: "Mes offres en douceur", href: "/offers" },
-    { label: "Blog inspirations", href: "/blog" },
-    { label: "Contact", href: "/contact" },
-  ];
+  const navItems = getNavItems(c);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -52,13 +47,32 @@ export default function Header({ currentPage = "", transparent = false, siteCont
         <nav className={styles.navMenu}>
           <ul className={styles.navList}>
             {navItems.map((item) => (
-              <li key={item.href} className={styles.navItem}>
+              <li
+                key={item.href}
+                className={`${styles.navItem} ${item.children ? styles.navItemDropdown : ""}`}
+              >
                 <Link
                   href={item.href}
                   className={`${styles.navLink} ${currentPage === item.href ? styles.navLinkActive : ""}`}
                 >
                   {item.label}
+                  {item.children && (
+                    <svg className={styles.navChevron} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
                 </Link>
+                {item.children && (
+                  <ul className={styles.dropdownMenu}>
+                    {item.children.map((child) => (
+                      <li key={child.href} className={styles.dropdownItem}>
+                        <Link href={child.href} className={styles.dropdownLink}>
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

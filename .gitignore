@@ -43,3 +43,7 @@ next-env.d.ts
 
 # prisma — client généré (prisma-client, output dans src)
 /src/generated/
+
+.vibe
+
+/scripts-local

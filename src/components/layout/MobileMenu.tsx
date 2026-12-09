@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import styles from "./mobileMenu.module.scss";
+import { getNavItems } from "./navItems";
+import { useState } from "react";
 
 import type { SiteContentMap } from "@/lib/content";
 
@@ -14,14 +16,9 @@ interface MobileMenuProps {
 
 export default function MobileMenu({ isOpen, onClose, currentPage = "", siteContent }: MobileMenuProps) {
   const c = siteContent;
+  const [isOffersOpen, setIsOffersOpen] = useState(false);
 
-  const navItems = [
-    { label: "Accueil", href: "/" },
-    { label: "A propos", href: "/about" },
-    { label: "Mes offres en douceur", href: "/offers" },
-    { label: "Blog inspirations", href: "/blog" },
-    { label: "Contact", href: "/contact" },
-  ];
+  const navItems = getNavItems(c);
 
   return (
     <div className={`${styles.mobileMenu} ${isOpen ? styles.open : ''}`}>
@@ -37,13 +34,47 @@ export default function MobileMenu({ isOpen, onClose, currentPage = "", siteCont
           <ul className={styles.navList}>
             {navItems.map((item) => (
               <li key={item.href} className={styles.navItem}>
-                <Link
-                  href={item.href}
-                  className={`${styles.navLink} ${currentPage === item.href ? styles.navLinkActive : ""}`}
-                  onClick={onClose}
-                >
-                  {item.label}
-                </Link>
+                {item.children ? (
+                  <>
+                    <div className={styles.navItemRow}>
+                      <Link
+                        href={item.href}
+                        className={`${styles.navLink} ${currentPage === item.href ? styles.navLinkActive : ""}`}
+                        onClick={onClose}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        className={`${styles.submenuToggle} ${isOffersOpen ? styles.submenuToggleOpen : ""}`}
+                        onClick={() => setIsOffersOpen(!isOffersOpen)}
+                        aria-expanded={isOffersOpen}
+                        aria-label="Afficher ou masquer les offres"
+                      >
+                        <svg className={styles.chevronIcon} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                    </div>
+                    <ul className={`${styles.submenu} ${isOffersOpen ? styles.submenuOpen : ""}`}>
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link href={child.href} className={styles.submenuLink} onClick={onClose}>
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`${styles.navLink} ${currentPage === item.href ? styles.navLinkActive : ""}`}
+                    onClick={onClose}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
