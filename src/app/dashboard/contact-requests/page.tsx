@@ -1,6 +1,6 @@
 import { verifySession } from '@/lib/auth';
 import Link from 'next/link';
-import { ContactRequestStatus, Prisma } from '@prisma/client';
+import { ContactRequestStatus, Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import styles from './page.module.scss';
 import { getPackageLabel } from '@/lib/constants';

@@ -3,7 +3,7 @@ import { verifySession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { getPackageLabel, DEFAULT_VALUES } from '@/lib/constants';
 import { serverError, devErrorDetail } from '@/lib/api';
-import { FieldType, Prisma } from '@prisma/client';
+import { FieldType, Prisma } from '@/generated/prisma/client';
 import { generateFieldKey } from '@/lib/field-utils';
 
 // ============================================================================

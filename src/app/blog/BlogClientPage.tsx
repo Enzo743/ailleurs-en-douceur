@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from 'react';
-import { Tag, Article } from '@prisma/client';
+import { Tag, Article } from '@/generated/prisma/client';
 import BlogFilters from "@/components/layout/BlogFilters";
 import Pagination from "@/components/layout/Pagination";
 import BlogGrid from "@/components/layout/BlogGrid";

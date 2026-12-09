@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySession } from '@/lib/auth';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { serverError, devErrorDetail } from '@/lib/api';
 import { doSlotsOverlap, cleanupExpiredSlots, calculateDuration, isValidTimeFormat } from '@/lib/time';

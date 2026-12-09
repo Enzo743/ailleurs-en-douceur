@@ -1,16 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header, Footer, ContactSection, RichTextDisplay, BlogCard } from "@/components/layout";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { getSiteContent } from "@/lib/content";
 import { calculateReadingTime, formatDateFr } from "@/lib/utils";
 import styles from "./page.module.scss";
-import type { Article, Tag } from '@prisma/client';
+import type { Article, Tag } from '@/generated/prisma/client';
 
 type ArticleWithTags = Article & { tags: Tag[] };
-
-// Créer une instance Prisma locale pour éviter les problèmes avec Turbopack
-const prisma = new PrismaClient();
 
 // Fonctions locales pour éviter les problèmes d'import avec Turbopack
 async function getArticleBySlug(slug: string | undefined): Promise<ArticleWithTags | null> {

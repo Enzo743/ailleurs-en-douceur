@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { ContactRequestStatus, Prisma } from "@prisma/client";
+import { ContactRequestStatus, Prisma } from "@/generated/prisma/client";
 import { verifySession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { apiError, apiSuccess, serverError, devErrorDetail } from "@/lib/api";

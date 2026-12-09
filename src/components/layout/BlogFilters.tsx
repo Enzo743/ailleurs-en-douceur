@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { Tag } from '@prisma/client';
+import { Tag } from '@/generated/prisma/client';
 import styles from './BlogFilters.module.scss';
 
 interface BlogFiltersProps {

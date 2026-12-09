@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from 'crypto';
 import { verifySession } from "@/lib/auth";
-import { ContactRequestStatus, Prisma } from "@prisma/client";
+import { ContactRequestStatus, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { serverError, devErrorDetail } from '@/lib/api';
 import type { FormValues } from '@/lib/field-utils';

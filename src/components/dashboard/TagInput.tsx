@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { getAllTags } from '@/app/actions/articles';
-import type { Tag } from '@prisma/client';
+import type { Tag } from '@/generated/prisma/client';
 import styles from './tag-input.module.scss';
 
 type Props = {
