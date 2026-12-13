@@ -8,16 +8,16 @@ export default async function Footer() {
 
   const navigationLinks = [
     { label: "Accueil", href: "/" },
-    { label: "A propos", href: "/about" },
-    { label: "Mes offres en douceur", href: "/offers" },
+    { label: "A propos", href: "/a-propos" },
+    { label: "Mes offres en douceur", href: "/offres" },
     { label: "Blog inspirations", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];
 
   const informationLinks = [
     { label: "Conditions générales de vente", href: "/cgv" },
-    { label: "Politique de confidentialité", href: "/privacy" },
-    { label: "Mentions légales", href: "/legal" }
+    { label: "Politique de confidentialité", href: "/politique-confidentialite" },
+    { label: "Mentions légales", href: "/mentions-legales" }
   ];
 
   return (

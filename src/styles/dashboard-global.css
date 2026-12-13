@@ -605,7 +605,7 @@
   color: #111827;
 }
 
-/* Status messages (utilisé dans schedule) */
+/* Status messages (utilisé dans agenda) */
 .dashboard-status-message {
   padding: 15px 20px;
   border-radius: 8px;
@@ -637,7 +637,7 @@
   }
 }
 
-/* Loading (utilisé dans schedule) */
+/* Loading (utilisé dans agenda) */
 .dashboard-loading {
   display: flex;
   flex-direction: column;

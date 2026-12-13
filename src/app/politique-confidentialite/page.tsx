@@ -5,18 +5,18 @@ import styles from "./page.module.scss";
 import { getSiteContent } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Mentions Légales - Ailleurs en Douceur",
-  description: "Mentions légales et informations légales du site Ailleurs en Douceur",
+  title: "Politique de Confidentialité - Ailleurs en Douceur",
+  description: "Politique de confidentialité et gestion des données personnelles",
 };
 
 export const dynamic = 'force-dynamic';
 
-export default async function LegalPage() {
+export default async function PrivacyPage() {
   const c = await getSiteContent();
 
   return (
     <div className={styles.legalPage}>
-      <Header currentPage="/legal" siteContent={c} />
+      <Header currentPage="/politique-confidentialite" siteContent={c} />
 
       {/* Hero Section */}
       <section 
@@ -26,8 +26,8 @@ export default async function LegalPage() {
         }}
       >
         <div className={styles.heroContent}>
-          <RichTextDisplay html={c['legal/hero-title']} className={styles.heroTitle} />
-          <RichTextDisplay html={c['legal/hero-subtitle']} className={styles.heroSubtitle} />
+          <RichTextDisplay html={c['privacy/hero-title']} className={styles.heroTitle} />
+          <RichTextDisplay html={c['privacy/hero-subtitle']} className={styles.heroSubtitle} />
           <div className={styles.heroDivider} />
         </div>
       </section>
@@ -35,7 +35,7 @@ export default async function LegalPage() {
       {/* Main Content */}
       <main className={styles.mainContent}>
         <div className={styles.contentWrapper}>
-          <RichTextDisplay html={c['legal/content']} className={styles.content} />
+          <RichTextDisplay html={c['privacy/content']} className={styles.content} />
         </div>
       </main>
 

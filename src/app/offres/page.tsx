@@ -96,7 +96,7 @@ export default async function OffersPage() {
   return (
     <div className={styles.offersPage}>
       {/* Header */}
-      <Header currentPage="/offers" siteContent={c} />
+      <Header currentPage="/offres" siteContent={c} />
 
       {/* Hero Section */}
       <section 
@@ -159,7 +159,7 @@ export default async function OffersPage() {
                   <h3 className={styles.offerCardTitle}>{offer.title}</h3>
                   <p className={styles.offerCardSubtitle}>{offer.subtitle}</p>
                   <p className={styles.offerCardDescription}>{offer.description}</p>
-                  <Link href={`/offers/${offer.id}`} className={styles.offerCardLink}>
+                  <Link href={`/offres/${offer.id}`} className={styles.offerCardLink}>
                     {c['offers/cta-text'] || "En savoir plus"}
                     <ArrowRightIcon />
                   </Link>

@@ -48,7 +48,7 @@ export default async function AboutPage() {
   return (
     <main className={styles.aboutPage}>
       {/* Header */}
-      <Header currentPage="/about" siteContent={c} />
+      <Header currentPage="/a-propos" siteContent={c} />
 
       {/* Hero Section */}
       <section className={styles.heroSection}>

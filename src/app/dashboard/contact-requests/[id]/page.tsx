@@ -325,7 +325,7 @@ export default async function ContactRequestDetailPage({
               {(contactRequest.status === 'FORM_SENT' || contactRequest.formResponses.length > 0) && (
                 <p>
                   <Link
-                    href={`/schedule/${contactRequest.token}`}
+                    href={`/agenda/${contactRequest.token}`}
                     target="_blank"
                     className={styles['schedule-link']}
                   >

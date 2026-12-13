@@ -1,7 +1,7 @@
 @use "variables" as *;
 
 // Carte blanche centrée des pages de formulaire public
-// (custom-form, schedule)
+// (formulaire, agenda)
 @mixin form-card($max-width: 800px) {
   max-width: $max-width;
   width: 100%;

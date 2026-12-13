@@ -115,7 +115,7 @@ export default async function Home() {
                 <p className={styles.offerCardDescription}>
                   {c['home/offers-offer1-description']}
                 </p>
-                <Link href={'/offers/impulsion-douce'} className={styles.offerCardLink}>
+                <Link href={'/offres/impulsion-douce'} className={styles.offerCardLink}>
                   {c['home/offers-link']}
                   <ArrowRightIcon />
                 </Link>
@@ -139,7 +139,7 @@ export default async function Home() {
                 <p className={styles.offerCardDescription}>
                   {c['home/offers-offer2-description']}
                 </p>
-                <Link href={'/offers/echappee-douce'} className={styles.offerCardLink}>
+                <Link href={'/offres/echappee-douce'} className={styles.offerCardLink}>
                   {c['home/offers-link']}
                   <ArrowRightIcon />
                 </Link>
@@ -163,7 +163,7 @@ export default async function Home() {
                 <p className={styles.offerCardDescription}>
                   {c['home/offers-offer3-description']}
                 </p>
-                <Link href={'/offers/lune-de-douceurs'} className={styles.offerCardLink}>
+                <Link href={'/offres/lune-de-douceurs'} className={styles.offerCardLink}>
                   {c['home/offers-link']}
                   <ArrowRightIcon />
                 </Link>
@@ -189,7 +189,7 @@ export default async function Home() {
               <p className={styles.aboutTagline}>{c['home/about-tagline']}</p>
               <RichTextDisplay className={styles.aboutTitle} html={c['home/about-title']} />
               <p className={styles.aboutDescription}>{c['home/about-description']}</p>
-              <Link href={'/about'} className={styles.aboutButton}>
+              <Link href={'/a-propos'} className={styles.aboutButton}>
                   {c['home/about-button']} <BotanicalDecoration type={"botanical-17"} className={styles.aboutDecorationSecond} color={"#4A3F2F"} />
               </Link>
             </div>

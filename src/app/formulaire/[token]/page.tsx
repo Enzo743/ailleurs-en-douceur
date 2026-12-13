@@ -337,7 +337,7 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
 
         // Rediriger vers la page de planning après 3 secondes
         setTimeout(() => {
-          router.push(`/schedule/${token}`);
+          router.push(`/agenda/${token}`);
         }, 3000);
 
       } else {

@@ -3,15 +3,15 @@ import { getSiteContent, prefixedContent } from "@/lib/content";
 import { OfferPageTemplate } from "@/components/layout";
 
 export const metadata: Metadata = {
-  title: "L'Impulsion Douce - Ailleurs en Douceur",
-  description: "Un coup de pouce pour organiser un voyage en toute autonomie - Offre Coup de Pouce",
+  title: "L'Échappée Douce - Ailleurs en Douceur",
+  description: "L'organisation complète d'un voyage sur mesure, de A à Z - Offre premium",
 };
 
 export const dynamic = 'force-dynamic';
 
-export default async function ImpulsionDoucePage() {
+export default async function EchappeeDoucePage() {
   const c = await getSiteContent();
-  const t = prefixedContent(c, 'offer-impulsion-douce');
+  const t = prefixedContent(c, 'offer-echappee-douce');
 
   const content = {
     heroImage: t('hero-image'),
@@ -19,28 +19,28 @@ export default async function ImpulsionDoucePage() {
     heroSubtitle: t('hero-subtitle'),
     heroTagline: t('hero-tagline'),
     forWhoTitle: t('for-who-title'),
-    forWhoPerimeterTitle: t('for-who-perimeter-title'),
+    forWhoBaseTitle: t('for-who-base-title'),
     forWhoDescription: t('for-who-description'),
     forWhoLocation: t('for-who-location'),
     forWhoImage: t('for-who-image'),
     forWhoRichText: t('for-who-rich-text'),
-    menusTitle: t('menus-title'),
-    menus: [1, 2, 3, 4].map((n) => ({
-      title: t(`menu-${n}-title`),
-      description: t(`menu-${n}-description`),
-    })),
     formulasTitle: t('formulas-title'),
-    formulas: [1, 2, 3].map((n) => ({
+    formulas: [1, 2, 3, 4].map((n) => ({
       title: t(`formula-${n}-title`),
-      description: t(`formula-${n}-description`),
+      duration: t(`formula-${n}-duration`),
       price: t(`formula-${n}-price`),
     })),
+    optionsTitle: t('options-title'),
+    options: [
+      t('option-1'),
+      t('option-2'),
+    ],
   };
 
   return (
     <OfferPageTemplate
       content={content}
-      currentPage="/offers"
+      currentPage="/offres"
       siteContent={c}
     />
   );

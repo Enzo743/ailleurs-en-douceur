@@ -230,7 +230,7 @@ export default function SchedulePage({ params }: { params: Promise<{ token: stri
               <>
                 <p>Il semble que vous n&apos;avez pas encore rempli le formulaire personnalisé.</p>
                 <button 
-                  onClick={() => router.push(`/custom-form/${token}`)}
+                  onClick={() => router.push(`/formulaire/${token}`)}
                   className={styles['back-button']}
                 >
                   Compléter le formulaire
@@ -258,7 +258,7 @@ export default function SchedulePage({ params }: { params: Promise<{ token: stri
             
             {shouldShowFormNotice && (
               <button 
-                onClick={() => router.push(`/custom-form/${token}`)}
+                onClick={() => router.push(`/formulaire/${token}`)}
                 className={styles['primary-button']}
               >
                 Compléter le formulaire
@@ -361,7 +361,7 @@ export default function SchedulePage({ params }: { params: Promise<{ token: stri
               choisir un rendez-vous.
             </p>
             <button 
-              onClick={() => router.push(`/custom-form/${token}`)}
+              onClick={() => router.push(`/formulaire/${token}`)}
               className={styles['warning-button']}
             >
               Compléter le formulaire

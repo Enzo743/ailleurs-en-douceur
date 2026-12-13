@@ -353,21 +353,21 @@ export default function EditContactRequestPage({ params }: { params: Promise<{ i
               <strong>Liens:</strong>
               <br />
               <a
-                href={`/custom-form/${contactRequest.token}`}
+                href={`/formulaire/${contactRequest.token}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles['info-link']}
               >
-                Lien formulaire: /custom-form/{contactRequest.token}
+                Lien formulaire: /formulaire/{contactRequest.token}
               </a>
               <br />
               <a
-                href={`/schedule/${contactRequest.token}`}
+                href={`/agenda/${contactRequest.token}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles['info-link']}
               >
-                Lien planning: /schedule/{contactRequest.token}
+                Lien planning: /agenda/{contactRequest.token}
               </a>
             </p>
           </div>

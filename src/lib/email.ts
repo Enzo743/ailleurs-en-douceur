@@ -135,7 +135,7 @@ function getBaseUrl(): string {
  * Génère l'URL d'un formulaire personnalisé
  */
 export function getCustomFormUrl(token: string): string {
-  return `${getBaseUrl()}/custom-form/${token}`;
+  return `${getBaseUrl()}/formulaire/${token}`;
 }
 
 // ============================================================================

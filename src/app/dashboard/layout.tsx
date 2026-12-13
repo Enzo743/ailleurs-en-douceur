@@ -35,7 +35,7 @@ export default async function DashboardLayout({
                     <Link href="/dashboard/forms" className={styles.navLink}>
                         Formulaires
                     </Link>
-                    <Link href="/dashboard/schedule" className={styles.navLink}>
+                    <Link href="/dashboard/agenda" className={styles.navLink}>
                         Planning
                     </Link>
                     <Link href="/dashboard/site-settings" className={styles.navLink}>
