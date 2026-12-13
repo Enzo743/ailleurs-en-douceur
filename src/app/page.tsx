@@ -73,7 +73,7 @@ export default async function Home() {
             <h1 className={styles.heroMainTitle}>{c['general/title']}</h1>
           </div>
           <p className={styles.heroTagline}>{c['home/hero-tagline']}</p>
-          <RichTextDisplay html={c['home/hero-title']} className={styles.heroTitle} />
+          <RichTextDisplay html={c['home/hero-title']} className={styles.heroTitle} as="h2" />
           <div className={styles.heroDivider} />
           <p className={styles.heroSubtitle}>
             {c['home/hero-subtitle']}
@@ -95,7 +95,7 @@ export default async function Home() {
               <BotanicalDecoration type={"botanical-16"} className={styles.offersBotanicalDecoration} />
               {c['home/offers-tagline']}
             </p>
-            <RichTextDisplay html={c['home/offers-title']} className={styles.offersTitle} />
+            <RichTextDisplay html={c['home/offers-title']} className={styles.offersTitle} as="h2" />
           </div>
           <div className={styles.offersGrid}>
             {/* Offer 1 */}
@@ -187,7 +187,7 @@ export default async function Home() {
             </div>
             <div className={styles.aboutContent}>
               <p className={styles.aboutTagline}>{c['home/about-tagline']}</p>
-              <RichTextDisplay className={styles.aboutTitle} html={c['home/about-title']} />
+              <RichTextDisplay className={styles.aboutTitle} html={c['home/about-title']} as="h2" />
               <p className={styles.aboutDescription}>{c['home/about-description']}</p>
               <Link href={'/a-propos'} className={styles.aboutButton}>
                   {c['home/about-button']} <BotanicalDecoration type={"botanical-17"} className={styles.aboutDecorationSecond} color={"#4A3F2F"} />
@@ -206,7 +206,7 @@ export default async function Home() {
                 {c['home/blog-tagline']}
                 <BotanicalDecoration type={"botanical-21"} color={"#4a3f2f"} className={styles.blogBotanicalDecoration} />
               </p>
-              <RichTextDisplay className={styles.blogTitle} html={c['home/blog-title']} />
+              <RichTextDisplay className={styles.blogTitle} html={c['home/blog-title']} as="h2" />
               <p className={styles.blogDescription}>{c['home/blog-description']}</p>
               <Link href={'/blog'} className={styles.blogLink}>
                 {c['home/blog-button']}

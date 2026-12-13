@@ -117,9 +117,10 @@ export default async function OffersPage() {
         <div className={styles.container}>
           <div className={styles.introContent}>
             <p className={styles.introTagline}>{c['offers/intro-tagline']}</p>
-            <RichTextDisplay 
+            <RichTextDisplay
               html={c['offers/intro-title']}
-              className={styles.introTitle} 
+              className={styles.introTitle}
+              as="h2"
             />
           </div>
         </div>

@@ -67,6 +67,7 @@ export default async function AboutPage() {
             <RichTextDisplay
               html={c['about/hero-title']}
               className={styles.heroTitle}
+              as="h1"
             />
             <RichTextDisplay html={c['about/hero-description-1']} className={styles.heroDescription} />
             <RichTextDisplay html={c['about/hero-description-2']} className={styles.heroDescription} />

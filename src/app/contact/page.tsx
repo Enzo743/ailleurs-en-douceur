@@ -29,7 +29,7 @@ export default async function ContactPage() {
         }}
       >
         <div className={styles.heroContent}>
-          <RichTextDisplay html={c['contact/hero-title']} className={styles.heroTitle} />
+          <RichTextDisplay html={c['contact/hero-title']} className={styles.heroTitle} as="h1" />
           <RichTextDisplay html={c['contact/hero-subtitle']} className={styles.heroSubtitle} />
           <div className={styles.heroDivider} />
         </div>
@@ -45,7 +45,7 @@ export default async function ContactPage() {
                 color={"#D4A373"}
                 className={styles.botanicalDecoration}
               />
-              <RichTextDisplay html={c['contact/info-card-title']} className={styles.infoCardTitle} />
+              <RichTextDisplay html={c['contact/info-card-title']} className={styles.infoCardTitle} as="h2" />
               <p className={styles.infoCardText}>
                 {c['contact/info-card-text']}
               </p>

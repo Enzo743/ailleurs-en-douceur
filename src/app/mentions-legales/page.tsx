@@ -26,7 +26,7 @@ export default async function LegalPage() {
         }}
       >
         <div className={styles.heroContent}>
-          <RichTextDisplay html={c['legal/hero-title']} className={styles.heroTitle} />
+          <RichTextDisplay html={c['legal/hero-title']} className={styles.heroTitle} as="h1" />
           <RichTextDisplay html={c['legal/hero-subtitle']} className={styles.heroSubtitle} />
           <div className={styles.heroDivider} />
         </div>
