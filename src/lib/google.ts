@@ -53,6 +53,24 @@ const getCalendarClient = async (tokens?: GoogleTokens) => {  // Essayer Service
 };
 
 /**
+ * Convertit une valeur date/heure pour l'API Google Calendar.
+ *
+ * - `Date` (instant absolu) -> ISO 8601 avec offset (ex: "...Z")
+ * - string "wall time" sans offset ("YYYY-MM-DDTHH:MM[:SS]") -> renvoyée telle quelle
+ *   (les secondes sont ajoutées si absentes). Combinée à `timeZone: 'Europe/Paris'`,
+ *   Google calcule lui-même l'offset CET (hiver) ou CEST (été) selon la date :
+ *   l'événement tombe à l'heure locale choisie, indépendamment du fuseau du serveur.
+ * - string avec offset explicite (Z ou ±HH:MM) -> renvoyée telle quelle.
+ */
+const toGoogleDateTime = (value: Date | string): string => {
+  if (value instanceof Date) return value.toISOString();
+  const str = value.trim();
+  const hasOffset = /[zZ]$|[+-]\d{2}:?\d{2}$/.test(str);
+  if (!hasOffset && str.length === 16) return `${str}:00`;
+  return str;
+};
+
+/**
  * Crée un événement Google Calendar avec Google Meet
  */
 export interface CreateMeetEventParams {
@@ -79,8 +97,8 @@ export const createMeetEvent = async (
   const calendar = await getCalendarClient(tokens);
   const calendarId = process.env.GOOGLE_CALENDAR_ID || 'primary';
 
-  const startDateTime = new Date(params.startDateTime).toISOString();
-  const endDateTime = new Date(params.endDateTime).toISOString();
+  const startDateTime = toGoogleDateTime(params.startDateTime);
+  const endDateTime = toGoogleDateTime(params.endDateTime);
 
   const attendees = [
     { email: params.attendeeEmail, displayName: params.attendeeName },
@@ -161,8 +179,8 @@ export const createCalendarEvent = async (
   const calendar = await getCalendarClient(tokens);
   const calendarId = process.env.GOOGLE_CALENDAR_ID || 'primary';
 
-  const startDateTime = new Date(params.startDateTime).toISOString();
-  const endDateTime = new Date(params.endDateTime).toISOString();
+  const startDateTime = toGoogleDateTime(params.startDateTime);
+  const endDateTime = toGoogleDateTime(params.endDateTime);
 
   const attendees = [
     { email: params.attendeeEmail, displayName: params.attendeeName },

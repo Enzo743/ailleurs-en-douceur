@@ -154,6 +154,26 @@ export function formatTimeString(timeString: string): string {
 }
 
 /**
+ * Construit un "wall time" (heure locale sans fuseau) pour l'API Google Calendar.
+ *
+ * `date` est la date du créneau stockée en base (minuit UTC) et `time` l'heure
+ * choisie au format HH:MM (heure de Paris). Retourne "YYYY-MM-DDTHH:MM:00"
+ * sans offset : combiné à timeZone "Europe/Paris" côté API Google, cela garantit
+ * que le rendez-vous tombe à l'heure choisie par le client, en heure d'hiver
+ * (CET) comme en heure d'été (CEST), quel que soit le fuseau du serveur.
+ * Ne PAS utiliser setHours() ici : il dépendrait du fuseau horaire du serveur.
+ *
+ * @param date - Date du créneau (Date stockée en UTC, ou string YYYY-MM-DD)
+ * @param time - Heure au format HH:MM
+ * @returns Wall time "YYYY-MM-DDTHH:MM:00" sans offset
+ */
+export function buildWallDateTime(date: Date | string, time: string): string {
+  const dateStr = (date instanceof Date ? date.toISOString() : date).split('T')[0];
+  const [hh, mm] = time.split(':');
+  return `${dateStr}T${hh.padStart(2, '0')}:${mm.padStart(2, '0')}:00`;
+}
+
+/**
  * Calcule l'heure de fin à partir de l'heure de début et de la durée
  * @param startTime - Heure de début (format HH:MM)
  * @param duration - Durée en minutes

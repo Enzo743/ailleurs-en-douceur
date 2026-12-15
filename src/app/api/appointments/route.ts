@@ -5,7 +5,7 @@ import { serverError, devErrorDetail } from '@/lib/api';
 import { createMeetEvent, createCalendarEvent, cancelCalendarEvent } from '@/lib/google';
 import { getEmailConfig } from '@/lib/email';
 import { getPackageLabel } from '@/lib/constants';
-import { formatDateForDisplay } from '@/lib/time';
+import { formatDateForDisplay, buildWallDateTime } from '@/lib/time';
 
 
 // ============================================================================
@@ -199,16 +199,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Creer les DateTime pour Google Calendar
-    const date = new Date(slot.date);
-    const [startHours, startMinutes] = slot.startTime.split(':').map(Number);
-    const [endHours, endMinutes] = slot.endTime.split(':').map(Number);
-
-    const startDateTime = new Date(date);
-    startDateTime.setHours(startHours, startMinutes, 0, 0);
-
-    const endDateTime = new Date(date);
-    endDateTime.setHours(endHours, endMinutes, 0, 0);
+    // Construire les horaires en "wall time" (heure de Paris, sans fuseau) pour Google Calendar.
+    // On n'utilise PAS setHours() ici : il s'appliquerait dans le fuseau du serveur et
+    // produirait un décalage d'une heure en hiver. En envoyant "YYYY-MM-DDTHH:MM:SS" sans
+    // offset avec timeZone "Europe/Paris", Google applique lui-même le bon décalage
+    // (CET en hiver, CEST en été), quel que soit le fuseau du serveur.
+    const startDateTime = buildWallDateTime(slot.date, slot.startTime);
+    const endDateTime = buildWallDateTime(slot.date, slot.endTime);
 
     // Déterminer si on crée un événement avec Meet ou sans
     // Par défaut, si contactPreference n'est pas fourni, on ne crée pas de lien Meet
