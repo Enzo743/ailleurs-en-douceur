@@ -32,6 +32,15 @@ export function serverError(
   error: unknown,
   extra: Record<string, unknown> = {}
 ) {
+  // redirect() de next/navigation lève une erreur NEXT_REDIRECT : dans une route
+  // API, on la traduit en 401 plutôt qu'en 500 (et on évite de logger la stack).
+  const digest = (error as { digest?: string } | null)?.digest;
+  if (typeof digest === 'string' && digest.startsWith('NEXT_REDIRECT')) {
+    return NextResponse.json(
+      { success: false, error: 'Non authentifié' },
+      { status: 401 }
+    );
+  }
   console.error(context, error);
   return NextResponse.json(
     { success: false, error: message, ...extra },

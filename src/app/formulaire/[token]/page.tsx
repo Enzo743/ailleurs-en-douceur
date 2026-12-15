@@ -96,41 +96,22 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
           formId: contactReq.formId,
         });
 
-        // Si un formulaire est déjà associé, le récupérer
-        if (contactReq.formId) {
-          const formResponse = await fetch(`/api/forms/${contactReq.formId}`);
-          const formData = await formResponse.json();
+        // Récupérer le formulaire via la route publique (token).
+        // Les routes /api/forms et /api/forms/[id] exigent une session admin :
+        // sans cookie de session, elles lèvent NEXT_REDIRECT vers /login.
+        const formResponse = await fetch(`/api/forms/public?token=${encodeURIComponent(token)}`);
+        const formData = await formResponse.json();
 
-          if (formData.success && formData.data) {
-            setCustomForm(formData.data);
-            // Initialiser les valeurs par défaut
-            const initialValues: FieldValue = {};
-            formData.data.fields.forEach((field: FormField) => {
-              initialValues[field.key] = field.defaultValue || '';
-            });
-            // Ajouter le champ de préférence de contact
-            initialValues['contactPreference'] = '';
-            setFormValues(initialValues);
-          }
-        } else {
-          // Sinon, trouver le formulaire associé au packageType
-          const formsResponse = await fetch(`/api/forms?packageType=${contactReq.packageType}`);
-          const formsData = await formsResponse.json();
-
-          if (formsData.success && formsData.data && formsData.data.length > 0) {
-            const activeForm = formsData.data.find((f: CustomFormData) => f.isActive);
-            if (activeForm) {
-              setCustomForm(activeForm);
-              // Initialiser les valeurs par défaut
-              const initialValues: FieldValue = {};
-              activeForm.fields.forEach((field: FormField) => {
-                initialValues[field.key] = field.defaultValue || '';
-              });
-              // Ajouter le champ de préférence de contact
-              initialValues['contactPreference'] = '';
-              setFormValues(initialValues);
-            }
-          }
+        if (formData.success && formData.data) {
+          setCustomForm(formData.data);
+          // Initialiser les valeurs par défaut
+          const initialValues: FieldValue = {};
+          formData.data.fields.forEach((field: FormField) => {
+            initialValues[field.key] = field.defaultValue || '';
+          });
+          // Ajouter le champ de préférence de contact
+          initialValues['contactPreference'] = '';
+          setFormValues(initialValues);
         }
 
       } catch (error) {
