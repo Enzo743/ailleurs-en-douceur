@@ -69,6 +69,8 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
   const [formValues, setFormValues] = useState<FieldValue>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitStatus, setSubmitStatus] = useState<{ success?: boolean; message: string } | null>(null);
+  // Erreur de validation affichée dans le formulaire (ne remplace pas la page)
+  const [formError, setFormError] = useState<string | null>(null);
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
 
   // Récupérer les données au montage
@@ -134,6 +136,7 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
     value: string | string[] | boolean,
     fieldType?: string
   ) => {
+    setFormError(null);
     setFormValues(prev => {
       const newValues = { ...prev };
       
@@ -162,20 +165,40 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
 
   // Navigation entre les sections
   const goToSection = (index: number) => {
+    setFormError(null);
     setCurrentSectionIndex(index);
   };
 
   const goToNextSection = () => {
     if (customForm && currentSectionIndex < customForm.sections.length - 1) {
+      setFormError(null);
       setCurrentSectionIndex(prev => prev + 1);
     }
   };
 
   const goToPreviousSection = () => {
     if (currentSectionIndex > 0) {
+      setFormError(null);
       setCurrentSectionIndex(prev => prev - 1);
     }
   };
+
+  // Résoudre la valeur effective d'un champ : les champs RANGE stockent leurs
+  // valeurs sous `${key}_min` / `${key}_max`, pas sous `key`
+  const getFieldValue = (field: FormField) => {
+    const value = formValues[field.key];
+    if (field.type === 'RANGE_NUMBER' || field.type === 'RANGE_DATE') {
+      if (value !== undefined && value !== null && value !== '') return value;
+      const min = formValues[`${field.key}_min`];
+      const max = formValues[`${field.key}_max`];
+      return min ?? max;
+    }
+    return value;
+  };
+
+  const isEmptyValue = (value: unknown): boolean =>
+    value === undefined || value === null || value === '' ||
+    (Array.isArray(value) && value.length === 0);
 
   // Valider une section spécifique
   const validateSection = (sectionIndex: number): boolean => {
@@ -190,9 +213,9 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
     
     sectionFields.forEach((field) => {
       if (field.required) {
-        const value = formValues[field.key];
-        
-        if (value === undefined || value === null || value === '') {
+        const value = getFieldValue(field);
+
+        if (isEmptyValue(value)) {
           newErrors[field.key] = `${field.label} est obligatoire`;
         } else if (field.type === 'EMAIL' && typeof value === 'string') {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -219,9 +242,9 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
 
     customForm.fields.forEach((field) => {
       if (field.required) {
-        const value = formValues[field.key];
-        
-        if (value === undefined || value === null || value === '') {
+        const value = getFieldValue(field);
+
+        if (isEmptyValue(value)) {
           newErrors[field.key] = `${field.label} est obligatoire`;
         } else if (field.type === 'EMAIL' && typeof value === 'string') {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -262,13 +285,10 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
         currentSectionIndex < customForm.sections.length - 1) {
       
       if (!validateSection(currentSectionIndex)) {
-        setSubmitStatus({
-          success: false,
-          message: 'Veuillez corriger les erreurs dans cette section.'
-        });
+        setFormError('Veuillez corriger les erreurs dans cette section.');
         return;
       }
-      
+
       // Passer à la section suivante
       goToNextSection();
       return;
@@ -276,15 +296,13 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
 
     // Si on est à la dernière section ou qu'il n'y a pas de sections, valider le formulaire complet
     if (!validateForm()) {
-      setSubmitStatus({
-        success: false,
-        message: 'Veuillez corriger les erreurs dans le formulaire.'
-      });
+      setFormError('Veuillez corriger les erreurs dans le formulaire.');
       return;
     }
 
     setIsSubmitting(true);
     setSubmitStatus(null);
+    setFormError(null);
 
     try {
       // Préparer les données à envoyer
@@ -322,18 +340,12 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
         }, 3000);
 
       } else {
-        setSubmitStatus({
-          success: false,
-          message: result.error || 'Une erreur est survenue lors de la soumission.'
-        });
+        setFormError(result.error || 'Une erreur est survenue lors de la soumission.');
       }
 
     } catch (error) {
       console.error('Error submitting form:', error);
-      setSubmitStatus({
-        success: false,
-        message: 'Impossible de soumettre le formulaire. Veuillez vérifier votre connexion.'
-      });
+      setFormError('Impossible de soumettre le formulaire. Veuillez vérifier votre connexion.');
     } finally {
       setIsSubmitting(false);
     }
@@ -761,6 +773,12 @@ export default function CustomFormPage({ params }: { params: Promise<{ token: st
                       {renderField(field)}
                     </div>
                   ))}
+              </div>
+            )}
+
+            {formError && (
+              <div className={styles['form-error-banner']} role="alert">
+                {formError}
               </div>
             )}
 

@@ -150,6 +150,16 @@
   display: block;
 }
 
+.form-error-banner {
+  color: #d32f2f;
+  background: #ffebee;
+  border: 1px solid #d32f2f;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
 .required {
   color: #d32f2f;
   font-size: 14px;
